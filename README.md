@@ -8,7 +8,7 @@
 [![Read-only](https://img.shields.io/badge/GitHub-Read--only-purple?style=flat-square)](#-read-only-by-design)
 [![Tests](https://img.shields.io/badge/Tests-272%20passing-brightgreen?style=flat-square)](tests)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.0.0-orange?style=flat-square)](https://github.com/ShubhamChougale01/pr-walkthrough)
+[![Version](https://img.shields.io/badge/Version-1.0.0-orange?style=flat-square)](https://github.com/shubham-chougale/pr-walkthrough)
 
 ```
 PR link  ->  fetch + scan  ->  fact sheet  ->  your approval  ->  audio  ->  live narrated walkthrough in the browser
@@ -61,13 +61,13 @@ Reviewing a pull request someone else wrote means reading the description, openi
 From inside Claude Code:
 
 ```
-/plugin install pr-walkthrough --marketplace ShubhamChougale01/pr-walkthrough
+/plugin install pr-walkthrough --marketplace shubham-chougale/pr-walkthrough
 ```
 
 Or try it from a local clone:
 
 ```bash
-git clone https://github.com/ShubhamChougale01/pr-walkthrough.git
+git clone https://github.com/shubham-chougale/pr-walkthrough.git
 claude --plugin-dir pr-walkthrough
 ```
 

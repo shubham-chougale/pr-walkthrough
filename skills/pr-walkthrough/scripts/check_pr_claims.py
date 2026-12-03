@@ -75,6 +75,9 @@ WHY = re.compile(
     r"\b(because|so that|in order to|the reason|reason for|reasons?|why|motivat\w*|to fix|to avoid|"
     r"to prevent|to make sure|due to|that way|which lets|this lets|so it|so they|so we|so this|so the)\b", _I)
 
+# Saying the PR gives no reason is the required wording, not a reason: never flag it.
+NO_WHY_STATED = re.compile(r"\b(does not|doesn't|did not|didn't|do not|don't)\s+(state|say|give|explain|mention)\b", _I)
+
 STOP = set("that this with from have been were will would their there which when what into also "
            "more than then them they your about over such only some each other these those while "
            "does done make made like just very".split())
@@ -380,7 +383,7 @@ def run_checks(script_text, claims_text, data, coverage=False, risks=None):
 
     # reasons need a claim with a reason source
     for sent in sentences(narration):
-        if not WHY.search(sent):
+        if not WHY.search(sent) or NO_WHY_STATED.search(sent):
             continue
         matched = [c for c in claims if overlap(sent, c["text"]) >= MATCH]
         if not matched:
