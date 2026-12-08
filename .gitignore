@@ -28,3 +28,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 walkthrough/
+
+# local-only docs (not published to GitHub)
+docs/

@@ -84,7 +84,7 @@ Report the player's warnings (targets not found, fallbacks used). Do not ask a r
 `python <skill>/scripts/replay_check.py <proj>` finds the package and warns if the PR's head commit changed since it was made (highlights may be off). `python <skill>/scripts/play_walkthrough.py <package>` plays it with no regeneration. Nothing is deleted without a yes.
 
 ## Speed
-`prepare.py` and `finish.py` print each step's seconds and save them to `<draft>/timings.json`. `run_timed.py --log timings.json --step NAME -- <command>` times any other command the same way. Phase 0 baseline and targets: `docs/PR_WALKTHROUGH_ONE_ROUTE_PLAN.md`.
+`prepare.py` and `finish.py` print each step's seconds and save them to `<draft>/timings.json`. `run_timed.py --log timings.json --step NAME -- <command>` times any other command the same way.
 
 ## Safety checks
 `python <skill>/scripts/safety.py` statically scans the player and overlay for forbidden calls (`fetch`, `XMLHttpRequest`, `.click(`, form writes, Playwright `fill`/`type`/`press`). Run it after any change to the player. `tests/test_pr_safety.py` covers the URL allow-list and the request guard.

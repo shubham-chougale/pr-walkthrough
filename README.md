@@ -150,7 +150,7 @@ play_walkthrough.py <── write_package.py <── make_audio.py <── build
         └── live browser: narration + captions + cursor + highlights
 ```
 
-The full flow is in [`docs/pr-walkthrough-flow.md`](docs/pr-walkthrough-flow.md); Claude follows `skills/pr-walkthrough/SKILL.md`. Output goes to `output/pr-<owner>-<repo>-<N>/walkthrough/vN/` (git-ignored; it holds PR content, so don't share or commit it).
+Claude follows `skills/pr-walkthrough/SKILL.md`. Output goes to `output/pr-<owner>-<repo>-<N>/walkthrough/vN/` (git-ignored; it holds PR content, so don't share or commit it).
 
 ---
 
