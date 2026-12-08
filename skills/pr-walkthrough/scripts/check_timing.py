@@ -89,7 +89,8 @@ def check(plan, manifest, script_text):
                 t = val
             else:
                 uses_sentence = True
-                if val >= len(sentences):
+                # sentence:N is 0-based; N == len(sentences) anchors to the end of the beat
+                if val > len(sentences):
                     errors.append("beat %d action %d: sentence:%d does not exist (the beat has %d sentences)."
                                   % (bid, i, val, len(sentences)))
                     continue

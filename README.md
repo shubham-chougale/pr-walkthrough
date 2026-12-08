@@ -8,7 +8,7 @@
 [![Read-only](https://img.shields.io/badge/GitHub-Read--only-purple?style=flat-square)](#-read-only-by-design)
 [![Tests](https://img.shields.io/badge/Tests-272%20passing-brightgreen?style=flat-square)](tests)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.0.0-orange?style=flat-square)](https://github.com/ShubhamChougale01/pr-walkthrough)
+[![Version](https://img.shields.io/badge/Version-1.0.0-orange?style=flat-square)](https://github.com/shubham-chougale/pr-walkthrough)
 
 ```
 PR link  ->  fetch + scan  ->  fact sheet  ->  your approval  ->  audio  ->  live narrated walkthrough in the browser
@@ -61,13 +61,13 @@ Reviewing a pull request someone else wrote means reading the description, openi
 From inside Claude Code:
 
 ```
-/plugin install pr-walkthrough --marketplace ShubhamChougale01/pr-walkthrough
+/plugin install pr-walkthrough --marketplace shubham-chougale/pr-walkthrough
 ```
 
 Or try it from a local clone:
 
 ```bash
-git clone https://github.com/ShubhamChougale01/pr-walkthrough.git
+git clone https://github.com/shubham-chougale/pr-walkthrough.git
 claude --plugin-dir pr-walkthrough
 ```
 
@@ -202,6 +202,17 @@ python -m pytest tests -q
 ```
 
 272 tests run offline against a mock PR site and fixtures; tests that need a real browser are skipped when Chromium is missing.
+
+---
+
+## Team Usage Guidelines
+
+- **Company or private code:** use the offline voice (`finish.py --engine pyttsx3`, remembered). The default online voice sends the narration text to Microsoft's speech service.
+- **Private repositories:** sign in once with `login.py`. The saved profile (`~/.pr-walkthrough/profile`) is like a password: never copy, commit or share it, and run `login.py --logout --yes` when you are done.
+- **Never commit or share `output/`:** it holds PR content, including private repos.
+- **Read-only:** do not change the player to click, type or send requests. Run `safety.py` and the tests before any change.
+- **Platforms:** developed on Windows 11; CI runs the unit tests on Windows, macOS and Linux (Python 3.10 and 3.13). The live browser player itself is only manually tested on Windows.
+- **Versions:** dependencies are pinned to compatible ranges in `skills/pr-walkthrough/requirements.txt`.
 
 ---
 

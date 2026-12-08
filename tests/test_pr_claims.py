@@ -139,6 +139,11 @@ class ClaimsCheckTests(unittest.TestCase):
                   "- The PR does not state why.\n")
         self.assertEqual(cc.run_checks(script, claims, data)[0], [])
 
+    def test_saying_the_pr_does_not_state_why_is_allowed(self):
+        """The required wording must not be flagged as an unsupported reason."""
+        e, _ = run(script=SCRIPT + "\n## W\nThe PR does not state why. That is listed under to verify.\n")
+        self.assertEqual([x for x in e if "gives a reason" in x], [])
+
     # ---- quotes
     def test_quote_not_in_pr(self):
         e, _ = run(script=SCRIPT + '\n## Q\nThe author calls it "the fastest uploader ever".\n')
